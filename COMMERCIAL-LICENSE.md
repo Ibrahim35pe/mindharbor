@@ -75,6 +75,19 @@ Before issuing an enterprise license, the project must verify the legal identity
 
 For commercial licensing inquiries, contact the MindHarbor project maintainer through the contact method published in the repository. Do not send confidential source code or sensitive business information through a public issue.
 
-## 9. Legal notice
+
+## 9. Compliance, copying, and enforcement limits
+
+This license overview does not technically prevent cloning, copying, forking, or private hosting. Public source code can be copied, and GitHub does not automatically tell the maintainer that a person has cloned or deployed it. MindHarbor does not claim to monitor every private deployment.
+
+A company may use the AGPL version, including commercially, if it follows the AGPL. In particular, section 13's remote-source offer applies when the company modifies the Program and the modified version supports remote interaction over a computer network. The required source offer is for the remote users covered by that section; it is not automatically a requirement to send modifications to the maintainer or submit pull requests.
+
+A suspected breach must be assessed against the actual code, version, ownership, and use. Preserve lawful public evidence and seek legal advice. Do not access private systems, bypass authentication, or collect confidential information. Any compliance notice or enforcement action should be handled by the verified rights holder or legal representative.
+
+## 10. Requesting commercial permissions
+
+Organizations seeking a proprietary or closed-source exception should contact the project maintainer and identify the exact MindHarbor version, modules, and intended deployment. No exception exists until a separate agreement is completed and signed by the customer and a verified licensor with sufficient rights.
+
+## 11. Legal notice
 
 This overview is informational and is not legal advice, an offer capable of acceptance, or a substitute for a negotiated and signed agreement. The final license must be prepared or reviewed by qualified counsel in the relevant jurisdiction.
