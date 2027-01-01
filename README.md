@@ -277,10 +277,14 @@ MindHarbor is maintainer-led. Contributions, ideas, bug reports, documentation i
 
 ### Contribution ownership and licensing
 
-- Contributors retain copyright in their own contributions; submitting a pull request does not transfer copyright ownership to the project maintainer.
-- Contributions are intended to be distributed under the license that applies to the part of the repository they modify: AGPL-3.0-only for the core, Apache-2.0 for the SDK, and CC BY 4.0 for documentation.
-- No separate copyright assignment or Contributor License Agreement (CLA) is currently required by this repository. Any different ownership, relicensing, or commercial arrangement must be agreed in a separate written agreement before the contribution is submitted.
-- The maintainer may accept, request changes to, or decline a contribution.
+- Contributors keep the copyright in their own contributions. A pull request does not, by itself, transfer ownership to the project maintainer.
+- Contributions accepted into the project are distributed under the license for the relevant repository area: AGPL-3.0-only for the core, Apache-2.0 for the SDK, and CC BY 4.0 for documentation.
+- **Future dual licensing:** MindHarbor intends to offer a separate commercial/proprietary licensing option where the project has the necessary rights. To include a third-party contribution in that option, the contributor must first grant the project the required written relicensing rights through a signed CLA.
+- `CLA-DRAFT.md` is a draft for discussion and legal review. It is **not yet an effective agreement**. It must be completed with the actual legal identity of the rights holder, reviewed, and signed by both parties before it grants any additional rights.
+- Contributions made before a signed CLA remain governed by the licenses and permissions already granted for them. The maintainer cannot independently relicense another person's contribution under proprietary terms without that person's permission or other sufficient rights.
+- The maintainer decides which pull requests to accept. This review policy does not remove the rights that users already receive under the published open-source licenses.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process and [CLA-DRAFT.md](CLA-DRAFT.md) for the proposed agreement.
 
 ## 📜 Licenses, commercial use & project rights
 
@@ -302,9 +306,13 @@ The core is licensed under **GNU AGPL-3.0-only**. This is an open-source copylef
 
 ### Commercial licensing and partnership
 
-A company that needs a proprietary/closed-source exception, a different licensing arrangement, or a separately negotiated commercial agreement must obtain that permission in a **separate written agreement from the relevant copyright holder(s)**. This README and the AGPL license do not grant such an exception automatically.
+Companies may use the core under AGPL-3.0-only without asking the maintainer for a separate exception, provided they comply with that license. A company that needs to keep an AGPL-covered modified version proprietary/closed-source must obtain a separate commercial license or other written permission from **all relevant copyright holders** for the code it uses.
 
-For commercial discussions, custom integrations, enterprise deployment, support, or partnership proposals, contact the project maintainer through the [GitHub repository](https://github.com/Ibrahim35pe/mindharbor).
+MindHarbor plans to support a dual-licensing path: an open-source edition under the published licenses and a separately licensed commercial offering for organizations that need different terms. This is only possible for code whose rights are actually controlled by the commercial licensor. A signed CLA can provide relicensing permission for future contributions, but it does not retroactively cover earlier contributions.
+
+The project does not claim that the current repository already has all third-party rights needed to commercially relicense every file. Existing contributions without the necessary written permissions must remain under their current licenses unless their rights holders separately agree.
+
+For commercial licensing, enterprise deployment, custom integrations, support, or partnership proposals, contact the project maintainer through the [GitHub repository](https://github.com/Ibrahim35pe/mindharbor).
 
 **The license files control.** This README is a practical summary, not a replacement for the full legal license texts. Review [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.en.html), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) before using or contributing to the project.
 
