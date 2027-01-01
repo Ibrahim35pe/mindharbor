@@ -1,0 +1,11 @@
+name = "mindharbor"
+main = "_worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "MH_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (set in Cloudflare dashboard, never in code):
+#   KADO_API_KEY      - enables Kado agents
+#   MINDHARBOR_SECRET - reserved for secret rotation

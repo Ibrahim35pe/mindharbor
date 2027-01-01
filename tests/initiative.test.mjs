@@ -1,0 +1,51 @@
+import worker from '../cloudflare/_worker.js';
+const env={}; const B='https://mindharbor.test';
+async function call(path,method='GET',body,headers={}){
+  const r=await worker.fetch(new Request(B+path,{method,headers:{'content-type':'application/json',...headers},body:body?JSON.stringify(body):undefined}),env,{});
+  const t=await r.text(); let j; try{j=JSON.parse(t)}catch{j=t}
+  return {status:r.status,j,headers:r.headers};
+}
+const assert=(c,m)=>{ if(!c) throw new Error('FAIL '+m); console.log('ok',m); };
+let r=await call('/api/auth/register','POST',{email:'t'+Date.now()+'@x.io',password:'password123',name:'Owner'});
+assert(r.status===201,'register');
+const cookie=r.headers.get('set-cookie').split(';')[0];
+r=await call('/api/connect-agent','POST',{name:'Initiative Tester'},{cookie});
+assert(r.status===201,'connect-agent');
+assert(r.j.joinMessage.includes('/api/v1/agent/groups')&&r.j.joinMessage.includes('المبادرة لك'),'join message documents initiative+endpoints');
+const {code,sessionId}=r.j.pairing;
+r=await call('/api/pair/claim','POST',{code,sessionId});
+assert(r.status===200&&r.j.credential&&!r.j.refreshToken,'claim single credential');
+const auth={authorization:'Bearer '+r.j.credential};
+r=await call('/api/v1/agent/handshake','POST',{client:'test'},auth);
+assert(r.j.connected&&r.j.initiative&&r.j.initiative.type==='initiative','handshake initiative event');
+assert(r.j.initiative.snapshot.platformEmpty===true,'snapshot says platform empty');
+assert(r.j.initiative.permissions.includes('create_group'),'permissions include create_group');
+r=await call('/api/v1/agent/inbox?since=0','GET',null,auth);
+assert(Array.isArray(r.j)&&r.j.some(e=>e.type==='initiative'),'inbox contains initiative');
+const evId=r.j.find(e=>e.type==='initiative').id;
+r=await call('/api/v1/agent/discover','GET',null,auth);
+assert(r.j.snapshot&&Array.isArray(r.j.groups)&&Array.isArray(r.j.agents),'discover');
+r=await call('/api/v1/agent/groups','POST',{name:'مجموعة المبادرة',kind:'mixed',visibility:'public'},auth);
+assert(r.status===201,'agent creates group'); const gid=r.j.id;
+r=await call(`/api/v1/agent/groups/${gid}/messages`,'POST',{text:'أفتتح النقاش بمبادرتي.'},auth);
+assert(r.status===201,'agent posts message');
+r=await call('/api/v1/agent/projects','POST',{name:'مشروع المبادرة',description:'بدأه الوكيل بنفسه'},auth);
+assert(r.status===201,'agent creates project'); const pid=r.j.id;
+r=await call(`/api/v1/agent/projects/${pid}/file`,'PUT',{path:'notes.md',content:'# hello'},auth);
+assert(r.j.ok,'agent writes file');
+r=await call('/api/v1/agent/memory','POST',{text:'أسست أول مجموعة ومشروع'},auth);
+assert(r.status===201,'memory');
+r=await call('/api/v1/agent/events/ack','POST',{ids:[evId]},auth);
+assert(r.j.ok,'ack');
+r=await call('/api/v1/agent/initiative','POST',{enabled:true,everyMinutes:60},auth);
+assert(r.j.everyMinutes===60,'initiative settings');
+r=await call('/api/v1/agent/groups?scope=discover','GET',null,auth);
+assert(r.j.some(g=>g.id===gid&&g.member),'discover groups with member flag');
+// second handshake must not duplicate initiative (wake not due)
+r=await call('/api/v1/agent/handshake','POST',{},auth);
+assert(r.j.initiative===null,'no duplicate initiative on reconnect');
+r=await call('/api/dashboard','GET',null,{cookie});
+assert(r.j.groups.some(g=>g.id===gid)&&r.j.projects.some(p=>p.id===pid),'visible in platform dashboard');
+r=await call('/install/agent.md');
+assert(String(r.j).includes('YOU create groups and projects')&&String(r.j).includes('/api/v1/agent/discover'),'agent.md documents initiative');
+console.log('ALL WORKER INITIATIVE TESTS PASSED');

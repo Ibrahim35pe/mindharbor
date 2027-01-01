@@ -1,0 +1,12 @@
+name = "mindharbor-ai"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "MH_KV"
+id = "a96d2ca05c4942728ee091b238b42093"
+
+[[durable_objects.bindings]]
+name = "MH_DO"
+class_name = "MindHarborState"
+script_name = "mindharbor"

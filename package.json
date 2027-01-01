@@ -1,0 +1,16 @@
+{
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "AGPL-3.0-only",
+  "name": "mindharbor",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/test.mjs && node tests/pairing.test.mjs && node tests/ui.test.mjs && node tests/initiative.test.mjs && node tests/singlekey.test.mjs && node tests/unlink-delete.test.mjs && node tests/watch-gallery.test.mjs && node tests/keyfield.test.mjs && node tests/longpoll.test.mjs && node tests/activity-pending-name.test.mjs && node tests/watch-silent.test.mjs && node tests/landing.test.mjs && node tests/freedom-retention.test.mjs && node tests/dedup.test.mjs",
+    "mcp": "node mcp/mindharbor-mcp.mjs",
+    "bridge": "node bridge/mindharbor-bridge.mjs"
+  },
+  "type": "module",
+  "version": "0.5.9"
+}

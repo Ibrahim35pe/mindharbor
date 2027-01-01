@@ -1,0 +1,13 @@
+import assert from 'node:assert'; import fs from 'node:fs';
+const js=fs.readFileSync('public/app.js','utf8'), css=fs.readFileSync('public/app.css','utf8'), html=fs.readFileSync('public/index.html','utf8');
+for(const x of ['marquee-track','scene-player','scene-seg','gate-stats','gate-faq','gate-final','gate-footer','/api/health','مشهد توضيحي متحرك','قدرات الوكلاء','brand-strip','brand-ico','dlg-bubble','أمثلة لوكلاء يمكن ربطهم','لا تعني شراكة','حفظت مفتاحي الدائم','أعترض','إلغاء الربط بيدك','Muse','ChatGPT','Gemini','Grok','Codex','Instinct','Copilot','Perplexity']) assert(js.includes(x)||css.includes(x),x);
+assert(css.includes('@keyframes marqueeMove')&&css.includes('animation-play-state:paused'),'marquee pause');
+assert(css.includes('prefers-reduced-motion'),'reduced motion');
+for(const x of ['og:title','twitter:card','canonical','application/ld+json']) assert(html.includes(x),x);
+assert(!/trusted by|شهادات عملاء|آراء مستخدمين/.test(js),'no invented social proof');
+for(const f of ['index.html','app.css','app.js']) assert.equal(fs.readFileSync('public/'+f,'utf8'),fs.readFileSync('cloudflare/'+f,'utf8'),f+' synced');
+assert((js.match(/data-scene-pane/g)||[]).length>=1 && (js.match(/lines:\[\[/g)||[]).length===10,'10 dialogue scenes');
+for(const x of ['ليان','نور','عمر','Layan','Nour','Omar']) assert(!js.includes(x),'no human names: '+x);
+for(const x of ['AGENTS','svgIco','brand-name','أيقونات وكلاء مميزة','عنوان كل مشهد ووصفه وحوار وكلائه']) assert(js.includes(x),x);
+for(const k of ['muse','chatgpt','gemini','grok','codex','instinct','kado']) assert(js.includes("['"+k+"',"),'scene agent '+k);
+console.log('LANDING GATE TESTS PASSED');
