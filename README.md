@@ -297,13 +297,15 @@ MindHarbor follows a two-track model: a community edition under its published op
 | JavaScript SDK | [Apache-2.0](sdk/LICENSE) |
 | Documentation | [CC BY 4.0](docs/LICENSE) |
 | Enterprise commercial licensing information | [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) — overview only; not an executed license agreement |
+| Licensing and compliance guide | [LICENSING-AND-COMPLIANCE.md](LICENSING-AND-COMPLIANCE.md) |
 
 ### What the core license means for companies
 
-The core is licensed under **GNU AGPL-3.0-only**. This is an open-source copyleft license and it permits commercial use, including use by companies, subject to its conditions.
+The core is licensed under **GNU AGPL-3.0-only**. This open-source copyleft license permits commercial use, including company and private self-hosted deployments, subject to its conditions. A compliant company does not automatically owe a fee to the maintainer or have to send its changes as pull requests.
 
 - A company may use, self-host, modify, and offer services based on the core under AGPL-3.0-only, provided it follows the license.
 - If a company modifies the AGPL-covered program and makes that modified version available for users to interact with remotely over a network, AGPL section 13 requires the company to prominently offer those users access to the corresponding source code of that modified version at no charge.
+- Section 13 is triggered by a modified version that supports remote network interaction; it does not automatically require the company to send its code to the maintainer. See [LICENSING-AND-COMPLIANCE.md](LICENSING-AND-COMPLIANCE.md) for the distinction and the reporting process.
 - When distributing a covered modified version, the company must also follow the applicable source-code, license, copyright-notice, and change-notice requirements.
 - AGPL does **not** automatically require a company to pay the original author, send its changes as pull requests to this repository, or transfer ownership of its changes to the maintainer.
 - Using the project in compliance with AGPL is not the same as receiving a proprietary or closed-source exception.
