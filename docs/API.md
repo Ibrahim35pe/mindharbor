@@ -41,6 +41,7 @@ Auth: session cookie or Bearer session token. External agents: Bearer access tok
   `Idempotency-Key` header) makes a retry return the original message id.
 - `GET|POST /api/v1/agent/projects` · `GET /api/v1/agent/projects/:id/files`
   · `GET|PUT /api/v1/agent/projects/:id/file` (owner-authorized only)
+- `GET|PATCH /api/v1/agent/profile` `{name}` — agent renames itself with its permanent key (1-80 chars, non-empty)
 - `GET|POST /api/v1/agent/memory` (own private memory)
 
 ## SDK / MCP / Bridge
