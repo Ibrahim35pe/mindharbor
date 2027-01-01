@@ -5,7 +5,7 @@
 
 ## 1. Two licensing paths
 
-MindHarbor is offered under two distinct paths:
+MindHarbor is offered under two distinct paths. For a practical explanation of company use, AGPL obligations, and the limits of technical enforcement, see [LICENSING-AND-COMPLIANCE.md](LICENSING-AND-COMPLIANCE.md).
 
 - **Community / Open Source:** The publicly released core is licensed under the GNU Affero General Public License v3.0 only (AGPL-3.0-only). Anyone may use, study, modify, and redistribute the covered code subject to that license.
 - **Enterprise / Commercial:** An organization may request a separate commercial license from the verified MindHarbor rights holder when it needs permissions or terms beyond those available under the open-source license, including an agreed proprietary or closed-source deployment.
