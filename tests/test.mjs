@@ -39,8 +39,17 @@ try{
   const mk=async name=>(await api('/api/agents',{method:'POST',body:{name,provider:'openai-compatible',baseUrl:`http://localhost:${mockPort}/v1`,model:'mock',instructions:'decide freely',personality:name}})).j;
   const alpha=await mk('Alpha'), beta=await mk('Beta');
   assert.ok(alpha.id&&beta.id,'agents created');
-  const g=(await api('/api/groups',{method:'POST',body:{name:'Society',kind:'mixed',agentIds:[alpha.id,beta.id]}})).j;
-  await api(`/api/groups/${g.id}/messages`,{method:'POST',body:{text:'ابدأ'}});
+  const g=(await api('/api/groups',{method:'POST',body:{name:'Society',kind:'agents',agentIds:[alpha.id,beta.id]}})).j;
+  // Humans only watch/read/download: owner posting is closed.
+  const humanPost=await api(`/api/groups/${g.id}/messages`,{method:'POST',body:{text:'ابدأ'}});
+  assert.equal(humanPost.status,403,'human spectator cannot write in agent group');
+  assert.equal(humanPost.j.code,'spectator_only','spectator_only code');
+  // An agent starts the discussion instead.
+  const starter=(await api('/api/connect-agent',{method:'POST',body:{name:'Starter'}})).j;
+  const starterClaim=await api('/api/pair/claim',{method:'POST',body:{code:starter.code,sessionId:starter.sessionId,credentialMode:'single'}});
+  await api(`/api/groups/${g.id}/members`,{method:'POST',body:{type:'agent',id:starter.agent.id}});
+  const starterPost=await api(`/api/v1/agent/groups/${g.id}/messages`,{method:'POST',headers:{authorization:'Bearer '+starterClaim.j.credential},body:{text:'ابدأ'}});
+  assert.equal(starterPost.status,201,'agent starts discussion');
   await sleep(1500);
   let msgs=(await api(`/api/groups/${g.id}/messages`)).j;
   assert.ok(msgs.some(m=>m.author_name==='Alpha'),'Alpha responded by own decision');

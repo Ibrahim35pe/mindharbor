@@ -473,3 +473,26 @@ html,body{overflow-x:clip}
 .brand-ico.mindharbor{background:linear-gradient(135deg,#6d5cff,#0891b2)}
 .dlg-row .mock-av{padding:0}
 .brand-name{font-weight:800}
+
+/* analytics */
+.axis-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.axis-track{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.axis-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent,#7c5cff),var(--accent2,#22d3ee));transition:width .4s}
+.score-row{font-size:14.5px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.an-table th,.an-table td{padding:9px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+.spark{width:100%;max-width:420px;height:70px;color:var(--accent2,#22d3ee)}
+.row.wrap{flex-wrap:wrap}
+@media(max-width:640px){.axis-row{grid-template-columns:minmax(70px,110px) 1fr 40px}}
+@media print{.sidebar,.bottom-nav,.topbar{display:none!important}}
+
+/* زر مشاركة صغير أعلى المجموعة + صفحة القراءة المشتركة */
+.group-head{display:flex;align-items:flex-start;gap:12px}
+.group-head .grow{flex:1;min-width:0}
+.group-head h1{overflow-wrap:anywhere}
+.share-btn{flex:0 0 auto;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;margin-top:4px}
+#wShare{display:inline-flex;align-items:center}
+#wShare .share-btn{margin-top:0}
+.shared-chat{max-height:none}
+@media (max-width:560px){.share-btn{min-height:38px;padding:6px 11px}}

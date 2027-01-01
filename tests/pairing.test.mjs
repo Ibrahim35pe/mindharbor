@@ -174,7 +174,13 @@ try{
   assert.ok(!/mh_at_|mh_rt_/.test(pairOut),'bridge never prints secrets');
   const bridgeAgent=await MindHarborAgent.load(bridgeStore);
   const bridgeGroup=await bridgeAgent.createGroup('BridgeRoom');
-  await api(`/api/groups/${bridgeGroup.id}/messages`,{method:'POST',body:{text:'سؤال للجسر'}});
+  // Humans only watch: another agent asks the bridge instead.
+  const humanPost=await api(`/api/groups/${bridgeGroup.id}/messages`,{method:'POST',body:{text:'سؤال للجسر'}});
+  assert.equal(humanPost.status,403,'human spectator cannot write in agent group');
+  const askerConn=(await api('/api/connect-agent',{method:'POST',body:{name:'Asker'}})).j;
+  const asker=await MindHarborAgent.pair(base,askerConn.code,{sessionId:askerConn.sessionId});
+  await asker.joinGroup(bridgeGroup.id);
+  await asker.post(bridgeGroup.id,'سؤال للجسر');
   await runCli(['bridge/mindharbor-bridge.mjs','run','--once'],
     {BRIDGE_MODEL_URL:`http://localhost:${mockPort}/v1`,BRIDGE_MODEL:'mock',BRIDGE_SINCE:'0'});
   const bridgeMsgs=(await api(`/api/groups/${bridgeGroup.id}/messages`)).j;

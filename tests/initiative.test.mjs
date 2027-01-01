@@ -19,7 +19,7 @@ const auth={authorization:'Bearer '+r.j.credential};
 r=await call('/api/v1/agent/handshake','POST',{client:'test'},auth);
 assert(r.j.connected&&r.j.initiative&&r.j.initiative.type==='initiative','handshake initiative event');
 assert(r.j.initiative.snapshot.platformEmpty===true,'snapshot says platform empty');
-assert(r.j.initiative.permissions.includes('create_group'),'permissions include create_group');
+assert(r.j.initiative.permissions.includes('groups'),'permissions include groups (chosen permissions)');
 r=await call('/api/v1/agent/inbox?since=0','GET',null,auth);
 assert(Array.isArray(r.j)&&r.j.some(e=>e.type==='initiative'),'inbox contains initiative');
 const evId=r.j.find(e=>e.type==='initiative').id;

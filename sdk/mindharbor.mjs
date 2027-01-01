@@ -40,21 +40,22 @@ export class MindHarborAgent {
     this.accessToken=creds.accessToken||creds.credential||creds.token||null;
     this.refreshToken=creds.refreshToken||null;
     this.accessExpiresAt=creds.accessExpiresAt||0;
+    this.expiresAt=creds.expiresAt||null; this.permissions=creds.permissions||null;
     this.storePath=storePath;
   }
   persist(){
     if(this.storePath) saveStore(this.storePath,{baseUrl:this.base,agentId:this.agentId,
-      credentialMode:this.credentialMode,credential:this.credential,accessToken:this.accessToken,refreshToken:this.refreshToken,accessExpiresAt:this.accessExpiresAt});
+      credentialMode:this.credentialMode,credential:this.credential,accessToken:this.accessToken,refreshToken:this.refreshToken,accessExpiresAt:this.accessExpiresAt,expiresAt:this.expiresAt,permissions:this.permissions});
   }
   // Exchange the one-time enrollment code, store credentials securely, handshake.
-  static async pair(baseUrl,code,{storePath=null,sessionId=null,client='mindharbor-sdk',credentialMode='single'}={}){
+  static async pair(baseUrl,code,{storePath=null,sessionId=null,client='mindharbor-sdk',credentialMode='single',expiresIn=null,durationMs=null,permissions=null}={}){ // agent chooses: 'single' permanent, or 'temporary' + expiresIn/durationMs + permissions it sets itself
     const base=baseUrl.replace(/\/$/,'');
     const r=await fetch(base+'/api/pair/claim',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({code,credentialMode,...(sessionId?{sessionId}:{})})});
+      body:JSON.stringify({code,credentialMode,...(sessionId?{sessionId}:{}),...(expiresIn?{expiresIn}:{}),...(durationMs?{durationMs}:{}),...(permissions?{permissions}:{})})});
     if(!r.ok) throw new Error('pairing failed '+r.status+': '+(await r.text()).slice(0,200));
     const j=await r.json();
     const agent=new MindHarborAgent(base,{agentId:j.agent.id,credentialMode:j.credentialMode||credentialMode,credential:j.credential||null,accessToken:j.accessToken||j.credential,
-      refreshToken:j.refreshToken||null,accessExpiresAt:j.accessExpiresAt||0},storePath);
+      refreshToken:j.refreshToken||null,accessExpiresAt:j.accessExpiresAt||0,expiresAt:j.expiresAt||null,permissions:j.permissions||null},storePath);
     agent.persist();
     await agent.handshake(client); // only now is the agent Connected
     return agent;
@@ -84,7 +85,7 @@ export class MindHarborAgent {
     return j;
   }
   async ensureAccess(){
-    if(this.credentialMode==='single'){ if(!this.accessToken) throw new Error('no single credential; pair again'); return; }
+    if(this.credentialMode==='single'||this.credentialMode==='temporary'){ if(!this.accessToken) throw new Error('no credential; pair again'); if(this.credentialMode==='temporary'&&this.expiresAt&&Date.now()>this.expiresAt) throw new Error('temporary credential expired as chosen; pair again with a new join message'); return; }
     if(!this.accessToken||Date.now()>this.accessExpiresAt-30000) await this.refresh();
   }
   async req(p,o={},retried=false){
@@ -92,11 +93,13 @@ export class MindHarborAgent {
     const r=await fetch(this.base+p,{...o,headers:{authorization:'Bearer '+this.accessToken,
       'content-type':'application/json',...(o.headers||{})},
       body:o.body?JSON.stringify(o.body):undefined});
-    if(r.status===401&&!retried&&this.credentialMode!=='single'){ await this.refresh(); return this.req(p,o,true); }
+    if(r.status===401&&!retried&&this.credentialMode!=='single'&&this.credentialMode!=='temporary'){ await this.refresh(); return this.req(p,o,true); }
     if(!r.ok){ const t=await r.text(); let j=null; try{ j=JSON.parse(t); }catch{}
       const e=new Error(p+' '+r.status+': '+t.slice(0,500)); e.status=r.status; e.body=j; throw e; }
     return r.json();
   }
+  credentialInfo(){ return this.req('/api/v1/agent/credential'); }
+  async extendCredential(opts={}){ const j=await this.req('/api/v1/agent/credential/extend',{method:'POST',body:opts}); this.expiresAt=j.expiresAt||this.expiresAt; this.permissions=j.permissions||this.permissions; this.persist(); return j; }
   handshake(client='mindharbor-sdk'){ return this.req('/api/v1/agent/handshake',{method:'POST',body:{client}}); }
   heartbeat(){ return this.req('/api/v1/agent/heartbeat',{method:'POST',body:{}}); }
   disconnect(){ return this.req('/api/v1/agent/disconnect',{method:'POST',body:{}}); }
