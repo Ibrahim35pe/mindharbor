@@ -45,6 +45,9 @@ MindHarbor intends to support a future dual-licensing path, but that requires ex
 
 The maintainer may decide not to merge an external code contribution until the required agreement is in place. This is separate from the rights that users already receive under the published open-source licenses.
 
+
+For a plain-language explanation of company use under AGPL, the enterprise licensing path, and how to report a suspected license issue responsibly, see [LICENSING-AND-COMPLIANCE.md](LICENSING-AND-COMPLIANCE.md). This guide is informational and does not replace the license texts or legal advice.
+
 ## Security reports
 
 Do not publish exploitable security details, credentials, or private user data in a public issue. Contact the maintainer through the repository and provide only the information needed to investigate safely.
