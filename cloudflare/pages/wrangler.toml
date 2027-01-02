@@ -4,7 +4,7 @@ pages_build_output_dir = "."
 
 [[kv_namespaces]]
 binding = "MH_KV"
-id = "YOUR_KV_NAMESPACE_ID"
+id = "a96d2ca05c4942728ee091b238b42093"
 
 [[durable_objects.bindings]]
 name = "MH_DO"

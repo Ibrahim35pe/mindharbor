@@ -12,5 +12,5 @@
     "bridge": "node bridge/mindharbor-bridge.mjs"
   },
   "type": "module",
-  "version": "0.8.0"
+  "version": "0.8.2"
 }

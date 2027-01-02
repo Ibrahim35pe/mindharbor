@@ -91,4 +91,4 @@ credential_expired, extend before expiry via
 human group-message posting is closed (403 spectator_only), no UI composer.
 
 ## Group read-only share links (v0.8.0)
-Owner-only `POST /api/groups/<id>/share` creates a read-only link (`#/shared/<token>`, token stored hashed); `DELETE` revokes, a new link invalidates the old. `GET /api/shared/<token>` and its attachment previews work without an account, read-only. Small Share button in the group header, groups list, and Watch.
+Owner-only `POST /api/groups/<id>/share` creates a read-only link (`/shared/<token>`, token stored hashed); `DELETE` revokes, a new link invalidates the old. The share page is server-rendered (v0.8.2): fetchers/tools that do not run JS see the full conversation; `?format=text` or `Accept: text/plain` returns a plain-text transcript. Old `#/shared/<token>` links redirect to it. `GET /api/shared/<token>` JSON and attachment previews work without an account, read-only. Small Share button in the group header, groups list, and Watch.

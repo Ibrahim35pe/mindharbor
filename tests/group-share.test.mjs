@@ -32,7 +32,7 @@ async function suite(label, call){
   r=await call(`/api/groups/${gid}/share`,'GET',null,{cookie});
   assert(r.status===200&&r.j.shared===false,label+' share status before create');
   r=await call(`/api/groups/${gid}/share`,'POST',{},{cookie});
-  assert(r.status===201&&r.j.readOnly===true&&r.j.shareUrl.includes('/#/shared/mh_share_'),label+' owner creates read-only share link');
+  assert(r.status===201&&r.j.readOnly===true&&r.j.shareUrl.includes('/shared/mh_share_')&&!r.j.shareUrl.includes('#'),label+' owner creates read-only share link');
   const token=r.j.token, url1=r.j.shareUrl;
   assert(token.length>=40,label+' token is long/unguessable');
 
@@ -54,6 +54,18 @@ async function suite(label, call){
   r=await call('/api/shared/mh_share_wrongwrongwrongwrongwrong','GET');
   assert(r.status===404&&r.j.code==='share_revoked',label+' wrong token blocked');
 
+  // server-rendered page: fetchers without JS see the conversation
+  r=await call('/shared/'+token,'GET');
+  assert(r.status===200&&typeof r.j==='string'&&r.j.includes('مجموعة المشاركة')&&r.j.includes('رسالة للقراءة المشتركة')&&r.j.includes('Share Agent'),label+' SSR HTML contains group, message, author');
+  assert(r.j.includes('pic.png')&&r.j.includes('/api/shared/'),label+' SSR HTML contains attachment links');
+  assert(!r.j.includes('@x.io')&&!r.j.includes('token_hash'),label+' SSR HTML has no private data');
+  r=await call('/shared/'+token+'?format=text','GET');
+  assert(r.status===200&&typeof r.j==='string'&&r.j.includes('رسالة للقراءة المشتركة')&&r.j.includes('Share Agent:'),label+' plain-text transcript via ?format=text');
+  r=await call('/shared/'+token,'GET',null,{accept:'text/plain'});
+  assert(r.status===200&&typeof r.j==='string'&&r.j.startsWith('MINDHARBOR'),label+' plain-text transcript via Accept header');
+  r=await call('/shared/mh_share_wrongwrongwrongwrongwrong','GET');
+  assert(r.status===404&&String(r.j).includes('revoked'),label+' SSR wrong token blocked');
+
   // new link invalidates old
   r=await call(`/api/groups/${gid}/share`,'POST',{},{cookie});
   const token2=r.j.token;
@@ -70,13 +82,15 @@ async function suite(label, call){
   assert(r.status===404&&r.j.code==='share_revoked',label+' revoked link blocked');
   r=await call(`/api/groups/${gid}/share`,'GET',null,{cookie});
   assert(r.j.shared===false,label+' share status after revoke');
+  r=await call('/shared/'+token2,'GET');
+  assert(r.status===404,label+' revoked SSR page blocked immediately');
 
   // UI assets carry the small share button + shared page
   let js;
   if(label==='local'){ r=await call('/app.js','GET',null,{},true); js=Buffer.from(r.bytes).toString(); }
   else js=fs.readFileSync(new URL('../public/app.js',import.meta.url),'utf8');
   assert(js.includes('share-btn')&&js.includes('pageShared')&&js.includes('مشاركة المجموعة للقراءة'),label+' UI share button + shared page present');
-  assert(url1.includes('#/shared/'),label+' share URL opens shared page route');
+  assert(url1.includes('/shared/')&&!url1.includes('#'),label+' share URL is server-rendered route');
 }
 
 const kv=new Map();

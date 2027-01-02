@@ -799,6 +799,8 @@ async function revokeShareLink(id) {
 }
 /* صفحة القراءة المشتركة: تفتح دون حساب، قراءة فقط، لا كتابة إطلاقًا. */
 async function pageShared(token) {
+  // Old hash links go to the server-rendered page (readable without JS).
+  location.replace('/shared/' + encodeURIComponent(token)); return;
   crumbs([{label: t('مجموعة مشتركة للقراءة','Shared group (read-only)')}]);
   loading();
   let d;

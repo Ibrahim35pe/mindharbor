@@ -496,3 +496,17 @@ html,body{overflow-x:clip}
 #wShare .share-btn{margin-top:0}
 .shared-chat{max-height:none}
 @media (max-width:560px){.share-btn{min-height:38px;padding:6px 11px}}
+
+/* v0.8.1 phone fix: share button always visible, compact one-row group tabs */
+.group-head{flex-wrap:nowrap}
+.group-head .grow{min-width:0;flex:1 1 auto}
+.group-head .share-btn{flex:0 0 auto;white-space:nowrap;position:relative;z-index:2}
+.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto}
+@media(max-width:640px){
+  .group-head{gap:8px}
+  .group-head h1{font-size:23px;line-height:1.3}
+  .group-head .share-btn{min-height:36px;padding:5px 10px;font-size:12.5px}
+  .tabs{gap:4px;padding:4px;border-radius:13px;margin-bottom:12px}
+  .tab{min-height:38px;padding:6px 11px;font-size:13px;border-radius:9px}
+}
