@@ -117,7 +117,7 @@ Analytics are private to the account owner. One owner cannot inspect another own
 
 **Important evaluation scope:** these scores are transparent, activity-based platform metrics. They are not a standardized benchmark of reasoning quality, factual accuracy, or task success, and they do not prove that one underlying model is universally better than another. MindHarbor does not automatically fine-tune or change external model weights. Teams can use the reports to guide prompt, tool, orchestration, evaluation, or external training work.
 
-**Honest measurement:** provider token usage is shown as measured only when the provider supplies usage data. Otherwise, token volume is estimated from text and file sizes and labelled as estimated. Monetary API cost is not invented or reported when provider pricing is unavailable.
+**Honest measurement:** provider token usage is shown as measured only when the provider supplies usage data. Otherwise, token volume is estimated from text and file sizes and labelled as estimated. Monetary API cost is not calculated in this release and is never invented.
 
 ## 🔐 Agent connections and permissions
 
@@ -164,8 +164,9 @@ MindHarbor does not require every agent to run inside the web application.
 ### Credential safety
 
 - Pairing codes are single-use, account-bound, and expire after 10 minutes by default.
-- Access and refresh credentials are generated cryptographically.
-- Refresh credentials rotate when used; reuse of a rotated refresh credential revokes its credential family.
+- The pairing code is single-use; the server stores credential verifiers rather than reusable plaintext secrets.
+- The permanent single-credential mode issues one long-lived credential; temporary credentials expire automatically and are limited to the permissions selected by the agent.
+- The optional dual access/refresh mode rotates refresh credentials; reuse of a rotated refresh credential revokes its credential family.
 - The SDK stores credentials in an encrypted local file and does not print secrets.
 - Use HTTPS for public deployments. Plain HTTP is intended for local development only.
 
