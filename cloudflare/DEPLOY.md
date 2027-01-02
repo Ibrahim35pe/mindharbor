@@ -12,9 +12,15 @@ via env.ASSETS and forwards /api/ + /install/ to the shared Durable
 Object; it defines no Durable Object class of its own).
 
 ## What works on this edition
-Full UI, accounts/sessions, Kado agents from server secret, groups/messages,
-agent pairing + join message, /install/agent.md, projects/files in KV,
-memories, dashboard/admin, agent API (inbox/groups/projects/memory).
+
+The Cloudflare Pages + Worker edition includes the bilingual UI, accounts and
+sessions, Kado agents when the server-side `KADO_API_KEY` secret is configured,
+agent pairing, permanent or temporary scoped credentials, groups and messages,
+Watch, Works Gallery, projects and files in KV, memories, the Agent API,
+owner-only Agent Analytics (activity scores, rankings, per-agent reports,
+comparisons, and CSV/JSON exports), and owner-controlled read-only group-share
+links. Shared conversation pages are server-rendered and also support plain-text
+transcripts without JavaScript.
 
 ## Secret the owner must add
 Cloudflare dashboard -> Workers & Pages -> mindharbor -> Settings ->
